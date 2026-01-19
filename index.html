@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Demo</title>
+
+<style>
+* { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+body {
+  margin:0;
+  background:#f2f3f7;
+  display:flex;
+  justify-content:center;
+  padding:20px 0;
+}
+
+.phone {
+  width:390px;
+  background:#fff;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,.15);
+}
+
+/* HEADER */
+.header {
+  padding:16px;
+  text-align:center;
+  font-weight:600;
+  border-bottom:1px solid #eee;
+  position:relative;
+}
+
+/* КНОПКА НАЗАД */
+.back-btn {
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  background:none;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+  color:#2f6fed;
+}
+
+.tabs {
+  display:flex;
+  margin:12px;
+  background:#f0f1f4;
+  border-radius:12px;
+}
+.tab {
+  flex:1;
+  text-align:center;
+  padding:8px;
+  font-size:14px;
+  color:#777;
+}
+.tab.active {
+  background:#fff;
+  border-radius:12px;
+  color:#000;
+  font-weight:500;
+}
+
+.card {
+  margin:12px;
+  height:230px;
+  border-radius:16px;
+  background:#eef2f6;
+  border:1px solid #dde3ea;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.upload {
+  text-align:center;
+  color:#2f6fed;
+  font-weight:500;
+  cursor:pointer;
+}
+
+.upload small {
+  display:block;
+  font-size:12px;
+  color:#888;
+  margin-top:4px;
+}
+
+.buttons {
+  padding:12px;
+}
+
+.btn {
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+  margin-bottom:10px;
+  cursor:pointer;
+}
+
+.btn.primary {
+  background:#2f6fed;
+  color:#fff;
+}
+
+.btn.secondary {
+  background:#f0f1f4;
+  color:#333;
+}
+
+input[type="file"] { display:none; }
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+  <div class="header">
+    <button class="back-btn" onclick="history.back()">‹</button>
+    Удостоверение личности
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">Документ</div>
+    <div class="tab">Реквизиты</div>
+  </div>
+
+  <!-- КАРТОЧКА -->
+  <div class="card" id="card">
+    <label class="upload" id="uploadLabel">
+      Загрузить фото
+      <small>один раз</small>
+      <input type="file" id="photoInput" accept="image/*">
+    </label>
+    <img id="photoImg">
+  </div>
+
+  <div class="buttons">
+    <button class="btn primary">Предъявить документ</button>
+    <button class="btn secondary">Отправить документ</button>
+  </div>
+
+</div>
+
+<script>
+const input = document.getElementById('photoInput');
+const img = document.getElementById('photoImg');
+const label = document.getElementById('uploadLabel');
+
+const savedPhoto = localStorage.getItem('bankPhoto');
+
+if (savedPhoto) {
+  img.src = savedPhoto;
+  label.style.display = 'none';
+}
+
+input.addEventListener('change', () => {
+  if (localStorage.getItem('bankPhoto')) return;
+
+  const file = input.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    localStorage.setItem('bankPhoto', reader.result);
+    img.src = reader.result;
+    label.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>
